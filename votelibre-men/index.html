@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoteLibre MEN — Plateforme de Vote Interne Sécurisée</title>
+<meta name="description" content="VoteLibre MEN : plateforme de vote numérique sécurisée et anonyme du Ministère de l'Éducation Nationale de Madagascar.">
+<meta name="theme-color" content="#0d5c2f">
+<meta property="og:title" content="VoteLibre MEN">
+<meta property="og:description" content="Vote numérique sécurisé, anonyme et en temps réel — MEN Madagascar.">
+<meta property="og:image" content="assets/img/logo-men.png">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- Polices & icônes (CDN) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Appliquer le thème AVANT le rendu (évite le flash blanc) -->
+<script>
+(function () {
+  try {
+    var c = localStorage.getItem('vl.theme') || 'auto';
+    var dark = c === 'dark' || (c === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  } catch (e) {}
+})();
+</script>
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a href="#app" class="skip-link" data-i18n="a11y.skip">Aller au contenu</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="building-bg" aria-hidden="true"></div>
+<div class="particles" id="particles" aria-hidden="true"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<div class="institutional-banner">⬜🟥🟩 <span data-i18n="banner">RÉPUBLIQUE DE MADAGASCAR · Fitiavana – Tanindrazana – Fandrosoana</span> ⬜🟥🟩</div>
+
+<!-- ================= EN-TÊTE UNIQUE ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#/landing" class="logo" data-nav="landing" aria-label="VoteLibre MEN">
+      <img src="assets/img/logo-men.png" alt="Logo MEN" class="logo-img" width="50" height="50">
+      <span class="logo-text">
+        <strong class="brand-name">VoteLibre <span>MEN</span></strong>
+        <span class="brand-sub" data-i18n="brand.ministry">Ministère de l'Éducation Nationale — Madagascar</span>
+      </span>
+    </a>
+
+    <nav class="header-nav" id="headerNav" aria-label="Navigation">
+      <a href="#features" data-scroll="features" data-i18n="nav.features">Fonctionnalités</a>
+      <a href="#how" data-scroll="how" data-i18n="nav.how">Comment ça marche</a>
+      <a href="#faq" data-scroll="faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- 1) Mode sombre (Clair / Sombre / Auto) -->
+      <div class="dropdown" id="themeDropdown">
+        <button class="icon-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" data-i18n-title="theme.title" title="Apparence">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <div class="dropdown-title" data-i18n="theme.title">Apparence</div>
+          <button class="dropdown-item" role="menuitemradio" data-theme-choice="light"><span class="ico"><i class="fas fa-sun"></i></span><span data-i18n="theme.light">Clair</span><i class="fas fa-check check"></i></button>
+          <button class="dropdown-item" role="menuitemradio" data-theme-choice="dark"><span class="ico"><i class="fas fa-moon"></i></span><span data-i18n="theme.dark">Sombre</span><i class="fas fa-check check"></i></button>
+          <button class="dropdown-item" role="menuitemradio" data-theme-choice="auto"><span class="ico"><i class="fas fa-circle-half-stroke"></i></span><span><span data-i18n="theme.auto">Automatique</span><small data-i18n="theme.auto_hint">Suit les réglages de votre appareil</small></span><i class="fas fa-check check"></i></button>
+        </div>
+      </div>
+      <!-- 2) Langue (après le mode sombre) -->
+      <div class="dropdown" id="langDropdown">
+        <button class="icon-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" data-i18n-title="lang.title" title="Langue">
+          <i class="fas fa-globe"></i><span class="code" id="langCode">FR</span>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <div class="dropdown-title" data-i18n="lang.title">Langue</div>
+          <button class="dropdown-item" role="menuitemradio" data-lang-choice="fr"><span class="flag">🇫🇷</span><span>Français</span><i class="fas fa-check check"></i></button>
+          <button class="dropdown-item" role="menuitemradio" data-lang-choice="mg"><span class="flag">🇲🇬</span><span>Malagasy</span><i class="fas fa-check check"></i></button>
+          <button class="dropdown-item" role="menuitemradio" data-lang-choice="en"><span class="flag">🇬🇧</span><span>English</span><i class="fas fa-check check"></i></button>
+        </div>
+      </div>
+
+      <button class="btn btn-sm header-cta" style="background:#fff;color:var(--men-vert)" data-nav="voter-login"><i class="fas fa-vote-yea"></i><span data-i18n="cta.voter">Espace Votant</span></button>
+
+      <div class="user-info">
+        <div class="user-details"><div class="name" id="userName">Rakoto Jean</div><div class="role" id="userRole">NUI: MEN-2024-001234</div></div>
+        <div class="user-avatar" id="userAvatar">RJ</div>
+      </div>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= NAVIGATION ADMIN ================= -->
+<nav class="nav-tabs" id="mainNav" aria-label="Administration">
+  <button class="nav-tab active" data-nav="dashboard"><i class="fas fa-home"></i><span data-i18n="admin.nav.dashboard">Tableau de bord</span></button>
+  <button class="nav-tab" data-nav="create"><i class="fas fa-plus-circle"></i><span data-i18n="admin.nav.create">Nouvelle session</span></button>
+  <button class="nav-tab" data-nav="live"><i class="fas fa-broadcast-tower"></i><span data-i18n="admin.nav.live">Session en cours</span></button>
+  <button class="nav-tab" data-nav="history"><i class="fas fa-history"></i><span data-i18n="admin.nav.history">Historique</span></button>
+  <button class="nav-tab" data-action="logout"><i class="fas fa-sign-out-alt"></i><span data-i18n="admin.nav.logout">Déconnexion</span></button>
+</nav>
+
+<main id="app" tabindex="-1">
+
+<!-- ================= ACCUEIL ================= -->
+<section class="view active" id="view-landing">
+  <div class="wrap">
+    <div class="hero">
+      <img src="assets/img/logo-men.png" alt="Logo MEN" class="hero-logo" width="150" height="150">
+      <div class="pill"><i class="fas fa-shield-halved"></i><span data-i18n="hero.pill">Plateforme de vote sécurisée et anonyme</span></div>
+      <h1><span data-i18n="hero.title_a">Bienvenue sur</span> <span>VoteLibre MEN</span></h1>
+      <p class="lead" data-i18n="hero.lead">La solution institutionnelle de vote numérique du Ministère de l'Éducation Nationale de Madagascar</p>
+      <div class="cta-row">
+        <button class="btn btn-primary btn-lg" data-nav="admin-login"><i class="fas fa-user-shield"></i><span data-i18n="cta.admin">Espace Administrateur</span></button>
+        <button class="btn btn-danger btn-lg" data-nav="voter-login"><i class="fas fa-vote-yea"></i><span data-i18n="cta.voter">Espace Votant</span></button>
+      </div>
+      <div class="metrics reveal">
+        <div class="metric"><b data-count="100" data-suffix="%">0</b><span data-i18n="metric.anon">Anonyme</span></div>
+        <div class="metric"><b data-count="1" data-prefix="&lt; " data-suffix=" s">0</b><span data-i18n="metric.realtime">Résultats en direct</span></div>
+        <div class="metric"><b data-count="3">0</b><span data-i18n="metric.langs">Langues disponibles</span></div>
+        <div class="metric"><b data-count="0">0</b><span data-i18n="metric.install">Installation requise</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="features">
+      <div class="section-head light"><h3 data-i18n="feat.title">Tout ce qu'il faut pour voter sereinement</h3><p data-i18n="feat.sub">Une plateforme pensée pour la confiance, la rapidité et la simplicité.</p></div>
+      <div class="grid-3">
+        <article class="glass-card feature reveal"><div class="ico g"><i class="fas fa-lock"></i></div><h4 data-i18n="feat.secure.t">Sécurisé</h4><p data-i18n="feat.secure.d">Chiffrement de bout en bout et authentification renforcée</p></article>
+        <article class="glass-card feature reveal"><div class="ico b"><i class="fas fa-bolt"></i></div><h4 data-i18n="feat.fast.t">Rapide</h4><p data-i18n="feat.fast.d">Résultats en temps réel avec mise à jour instantanée</p></article>
+        <article class="glass-card feature reveal"><div class="ico r"><i class="fas fa-circle-check"></i></div><h4 data-i18n="feat.reliable.t">Fiable</h4><p data-i18n="feat.reliable.d">Vote unique garanti par token cryptographique</p></article>
+        <article class="glass-card feature reveal"><div class="ico y"><i class="fas fa-user-secret"></i></div><h4 data-i18n="feat.anon.t">Anonymat garanti</h4><p data-i18n="feat.anon.d">Aucun lien entre l'identité du votant et son choix</p></article>
+        <article class="glass-card feature reveal"><div class="ico p"><i class="fas fa-mobile-screen"></i></div><h4 data-i18n="feat.multi.t">Tous les appareils</h4><p data-i18n="feat.multi.d">Smartphone, tablette ou ordinateur, sans application</p></article>
+        <article class="glass-card feature reveal"><div class="ico t"><i class="fas fa-file-export"></i></div><h4 data-i18n="feat.export.t">Exports officiels</h4><p data-i18n="feat.export.d">Résultats exportables en CSV et PDF pour les procès-verbaux</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-head light"><h3 data-i18n="how.title">Comment ça marche ?</h3><p data-i18n="how.sub">De la création du scrutin au résultat, en quatre étapes.</p></div>
+      <div class="steps">
+        <div class="glass-card step reveal"><div class="step-indicator">1</div><h4 data-i18n="how.s1.t">Créer</h4><p data-i18n="how.s1.d">L'organisateur configure la session et les choix.</p></div>
+        <div class="glass-card step reveal"><div class="step-indicator">2</div><h4 data-i18n="how.s2.t">Partager</h4><p data-i18n="how.s2.d">Un QR Code et un code d'accès sont générés.</p></div>
+        <div class="glass-card step reveal"><div class="step-indicator">3</div><h4 data-i18n="how.s3.t">Voter</h4><p data-i18n="how.s3.d">Chaque votant s'identifie avec son NUI et vote une seule fois.</p></div>
+        <div class="glass-card step reveal"><div class="step-indicator">4</div><h4 data-i18n="how.s4.t">Suivre</h4><p data-i18n="how.s4.d">Les résultats s'affichent en direct, avec quorum.</p></div>
+      </div>
+    </section>
+
+    <div class="demo-section reveal">
+      <div class="demo-head"><div class="step-indicator">1</div><div><h3 data-i18n="demo.qr.t">Génération de QR Code</h3><p data-i18n="demo.qr.d">Chaque session génère un QR Code unique pour un accès rapide</p></div></div>
+      <div class="demo-grid">
+        <div class="qr-demo">
+          <div class="qr-white"><div id="landing-qr-demo"></div></div>
+          <p class="text-small" style="font-weight:600" data-i18n="demo.qr.scan">Scannez pour voter</p>
+          <p class="text-small">votelibre.men.gov.mg/v/abc123</p>
+        </div>
+        <div class="check-list">
+          <div class="check-item"><div class="tick"><i class="fas fa-check"></i></div><div><h4 data-i18n="demo.qr.i1.t">Accès instantané</h4><p data-i18n="demo.qr.i1.d">Plus besoin de taper une URL manuellement</p></div></div>
+          <div class="check-item"><div class="tick"><i class="fas fa-check"></i></div><div><h4 data-i18n="demo.qr.i2.t">Compatible tous appareils</h4><p data-i18n="demo.qr.i2.d">Smartphone, tablette, PC — aucune installation requise</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-section reveal">
+      <div class="demo-head"><div class="step-indicator">2</div><div><h3 data-i18n="demo.res.t">Résultats en temps réel</h3><p data-i18n="demo.res.d">Visualisez les résultats instantanément avec des graphiques interactifs</p></div></div>
+      <div class="demo-grid">
+        <div>
+          <div class="chart-toggle">
+            <button class="chart-tab active" data-demo-chart="bar">📊 <span data-i18n="chart.bar">Barres</span></button>
+            <button class="chart-tab" data-demo-chart="doughnut">🍩 <span data-i18n="chart.doughnut">Anneau</span></button>
+          </div>
+          <div class="chart-container"><canvas id="demoChart1" aria-label="Demo chart" role="img"></canvas></div>
+        </div>
+        <div>
+          <div class="info-box green"><h4 data-i18n="demo.res.i1.t">Mise à jour live</h4><p data-i18n="demo.res.i1.d">Les résultats se mettent à jour automatiquement</p></div>
+          <div class="info-box blue"><h4 data-i18n="demo.res.i2.t">Statistiques détaillées</h4><p data-i18n="demo.res.i2.d">Pourcentages, nombres de votes, tendances</p></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="faq">
+      <div class="section-head light"><h3 data-i18n="faq.title">Questions fréquentes</h3></div>
+      <div class="faq">
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q1">Mon vote est-il vraiment anonyme ?</span><i class="fas fa-plus"></i></button><div class="faq-a"><p data-i18n="faq.a1">Oui. Le NUI sert uniquement à vérifier votre éligibilité et à empêcher le double vote ; il n'est jamais associé à votre choix en mode anonyme.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">Dois-je installer une application ?</span><i class="fas fa-plus"></i></button><div class="faq-a"><p data-i18n="faq.a2">Non. Scannez le QR Code ou saisissez le code d'accès depuis n'importe quel navigateur.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">Puis-je voter deux fois ?</span><i class="fas fa-plus"></i></button><div class="faq-a"><p data-i18n="faq.a3">Non. Un NUI correspond à un seul vote par session, vérifié côté serveur.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">Qui peut créer une session ?</span><i class="fas fa-plus"></i></button><div class="faq-a"><p data-i18n="faq.a4">Uniquement les organisateurs autorisés, via l'Espace Administrateur.</p></div></div>
+      </div>
+    </section>
+
+    <div class="section">
+      <div class="glass-card final-cta reveal">
+        <h3 data-i18n="final.title">Prêt à moderniser vos votes institutionnels ?</h3>
+        <p data-i18n="final.sub">Rejoignez VoteLibre MEN et simplifiez vos processus de décision</p>
+        <div class="cta-row">
+          <button class="btn btn-primary btn-lg" data-nav="admin-login" data-i18n="final.create">Créer ma première session</button>
+          <button class="btn btn-ghost btn-lg" data-nav="voter-login" data-i18n="final.test">Tester un vote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONNEXION ADMIN ================= -->
+<section class="view" id="view-admin-login">
+  <div class="auth-wrap"><div class="glass-card auth-card">
+    <div class="text-center">
+      <img src="assets/img/logo-men.png" alt="Logo MEN" class="logo-big">
+      <h2 data-i18n="auth.admin.title">Connexion Administrateur</h2>
+      <p class="sub" data-i18n="auth.admin.sub">Accès réservé aux organisateurs autorisés</p>
+    </div>
+    <form id="adminForm" novalidate>
+      <div class="form-group"><label for="admin-user" data-i18n="auth.user">Identifiant</label><input class="form-input" id="admin-user" autocomplete="username" required></div>
+      <div class="form-group"><label for="admin-pass" data-i18n="auth.pass">Mot de passe</label>
+        <div class="input-pw"><input class="form-input" type="password" id="admin-pass" autocomplete="current-password" required><button type="button" data-toggle-pw="admin-pass" aria-label="Show"><i class="fas fa-eye"></i></button></div>
+      </div>
+      <div class="demo-hint hidden" id="demoHint"><b>🔑 <span data-i18n="auth.demo">Compte démo :</span></b><br><span data-i18n="auth.user">Identifiant</span> : <code>admin</code> · <span data-i18n="auth.pass">Mot de passe</span> : <code>men2025</code></div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg"><span data-i18n="auth.login">Se connecter</span></button>
+    </form>
+    <button class="link-back" data-nav="landing" data-i18n="auth.back">← Retour à l'accueil</button>
+  </div></div>
+</section>
+
+<!-- ================= CONNEXION VOTANT ================= -->
+<section class="view" id="view-voter-login">
+  <div class="auth-wrap"><div class="glass-card auth-card">
+    <div class="text-center">
+      <img src="assets/img/logo-men.png" alt="Logo MEN" class="logo-big" style="border-color:#fecaca">
+      <h2 data-i18n="auth.voter.title">Accès au vote</h2>
+      <p class="sub" data-i18n="auth.voter.sub">Saisissez votre code d'accès unique</p>
+    </div>
+    <form id="voterForm" novalidate>
+      <div class="form-group"><label for="voter-code" data-i18n="auth.code">Code d'accès</label><input class="form-input code-input" id="voter-code" data-i18n-ph="auth.code_ph" placeholder="MEN-8X72A" autocomplete="off" required></div>
+      <div class="form-group"><label for="voter-nui"><i class="fas fa-id-badge"></i> <span data-i18n="auth.nui">NUI (Numéro d'Identifiant Unique)</span></label><input class="form-input" id="voter-nui" placeholder="MEN-2024-001234" autocomplete="off" required><p class="form-hint" data-i18n="auth.nui_hint">Utilisé uniquement pour vérifier votre éligibilité, jamais associé à votre choix.</p></div>
+      <div class="demo-hint"><b><i class="fas fa-lock"></i> <span data-i18n="auth.privacy.t">Confidentialité garantie</span></b><br><span data-i18n="auth.privacy.d">Votre vote est 100% anonyme.</span></div>
+      <button type="submit" class="btn btn-danger btn-block btn-lg"><span data-i18n="auth.access">Accéder au vote</span></button>
+    </form>
+    <button class="link-back" data-nav="landing" data-i18n="auth.back">← Retour à l'accueil</button>
+  </div></div>
+</section>
+
+<!-- ================= TABLEAU DE BORD ================= -->
+<section class="view" id="view-dashboard"><div class="container">
+  <h2 class="page-title" data-i18n="dash.title">Tableau de bord Organisateur</h2>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label" data-i18n="dash.active">Sessions actives</div><div class="stat-value" id="stActive">0</div></div>
+    <div class="stat-card"><div class="stat-label" data-i18n="dash.votes">Votes enregistrés</div><div class="stat-value" id="stVotes">0</div></div>
+    <div class="stat-card"><div class="stat-label" data-i18n="dash.rate">Taux de participation</div><div class="stat-value" id="stRate">0%</div></div>
+    <div class="stat-card"><div class="stat-label" data-i18n="dash.total">Sessions au total</div><div class="stat-value" id="stTotal">0</div></div>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:1rem"><div class="card-title" style="margin:0" data-i18n="dash.recent">Sessions récentes</div><button class="btn btn-primary btn-sm" data-nav="create"><i class="fas fa-plus"></i><span data-i18n="admin.nav.create">Nouvelle session</span></button></div>
+    <div class="toolbar">
+      <input class="form-input" id="sessSearch" type="search" data-i18n-ph="dash.search" placeholder="Rechercher…">
+      <button class="chip active" data-filter="all" data-i18n="dash.f.all">Toutes</button>
+      <button class="chip" data-filter="active" data-i18n="dash.f.active">En cours</button>
+      <button class="chip" data-filter="closed" data-i18n="dash.f.closed">Terminées</button>
+    </div>
+    <div class="session-list" id="dashSessions"></div>
+  </div>
+</div></section>
+
+<!-- ================= SUPER ADMIN ================= -->
+<section class="view" id="view-super-dashboard">
+  <div class="container">
+    <h2 class="page-title" data-i18n="super.dashboard_title">Espace Super Administrateur</h2>
+    <p class="text-small" data-i18n="super.dashboard_subtitle">Gestion des comptes administrateurs et suivi des opérations.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label" data-i18n="super.stat_admins">Administrateurs enregistrés</div><div class="stat-value" id="superAdminCount">—</div></div>
+      <div class="stat-card"><div class="stat-label" data-i18n="super.stat_active">Comptes actifs</div><div class="stat-value" id="superAdminActive">—</div></div>
+      <div class="stat-card"><div class="stat-label" data-i18n="super.stat_events">Événements récents</div><div class="stat-value" id="superAuditCount">—</div></div>
+    </div>
+    <div class="card">
+      <h3 class="card-title" data-i18n="super.platform">Administration de la plateforme</h3>
+      <p data-i18n="super.platform_description">Le Super Administrateur gère les comptes Admin et consulte le journal d'audit. Il ne gère pas les sessions de vote.</p>
+      <button class="btn btn-primary" data-nav="super-admins" data-i18n="super.manage_admins">Gérer les administrateurs</button>
+      <button class="btn btn-secondary" data-nav="super-audit" data-i18n="super.view_audit">Consulter le journal d'audit</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-super-admins">
+  <div class="container">
+    <h2 class="page-title" data-i18n="super.admins_title">Gestion des administrateurs</h2>
+    <div class="card">
+      <h3 class="card-title" data-i18n="super.create_admin">Créer un compte Admin</h3>
+      <form id="superCreateAdminForm">
+        <div class="form-group"><label>NUI</label><input class="form-input" name="nui" required maxlength="80"></div>
+        <div class="form-group"><label data-i18n="super.full_name">Nom complet</label><input class="form-input" name="nom" required maxlength="120"></div>
+        <div class="form-group"><label data-i18n="super.username">Identifiant</label><input class="form-input" name="username" required maxlength="60"></div>
+        <div class="form-group"><label data-i18n="super.initial_password">Mot de passe initial (12 caractères minimum)</label><input class="form-input" name="password" type="password" required minlength="12" maxlength="200"></div>
+        <div class="form-group"><label data-i18n="super.email_optional">Email (facultatif)</label><input class="form-input" name="email" type="email" maxlength="160"></div>
+        <div class="form-group"><label data-i18n="super.position">Fonction / Poste</label><input class="form-input" name="poste" maxlength="120"></div>
+        <button class="btn btn-primary" type="submit" data-i18n="super.create_account">Créer le compte Admin</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="row"><h3 class="card-title" data-i18n="super.existing_accounts">Comptes existants</h3><button class="btn btn-secondary btn-sm" id="refreshAdmins" data-i18n="super.refresh">Actualiser</button></div>
+      <div id="superAdminsList" class="session-list" data-i18n="super.loading">Chargement…</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-super-audit">
+  <div class="container">
+    <h2 class="page-title" data-i18n="super.audit_title">Journal d'audit</h2>
+    <div class="card">
+      <div class="row"><h3 class="card-title" data-i18n="super.recent_events">200 événements les plus récents</h3><button class="btn btn-secondary btn-sm" id="refreshAudit" data-i18n="super.refresh">Actualiser</button></div>
+      <div id="superAuditList" class="session-list" data-i18n="super.loading">Chargement…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CRÉATION ================= -->
+<section class="view" id="view-create"><div class="container">
+  <h2 class="page-title" data-i18n="create.title">Créer une nouvelle session de vote</h2>
+  <div class="wizard-steps">
+    <div class="wizard-step active" id="step-indicator-1"><div class="step-circle">1</div><div class="step-label" data-i18n="create.s1">Infos</div></div>
+    <div class="wizard-step" id="step-indicator-2"><div class="step-circle">2</div><div class="step-label" data-i18n="create.s2">Mode & Choix</div></div>
+    <div class="wizard-step" id="step-indicator-3"><div class="step-circle">3</div><div class="step-label" data-i18n="create.s3">Simulation</div></div>
+    <div class="wizard-step" id="step-indicator-4"><div class="step-circle">4</div><div class="step-label" data-i18n="create.s4">QR Code</div></div>
+  </div>
+  <div class="card">
+    <div class="wizard-panel active" id="wizard-step-1">
+      <h3 class="card-title" data-i18n="create.info">Informations de la session</h3>
+      <div class="form-group"><label for="cs-nom" data-i18n="create.name">Titre de la session *</label><input class="form-input" id="cs-nom" value="Conseil de Direction - Juillet 2026"></div>
+      <div class="form-group"><label for="cs-question" data-i18n="create.question">Question soumise au vote *</label><textarea class="form-input" id="cs-question" rows="3" required data-i18n-ph="create.question_ph" placeholder="Ex. Approuvez-vous le budget proposé ?">Validation du budget alloué aux formations des enseignants pour le semestre 2</textarea><small class="text-small" data-i18n="create.question_hint">Cette question sera affichée aux votants.</small></div>
+      <div class="form-group"><label for="cs-participants" data-i18n="create.participants">Nombre de participants attendus</label><input class="form-input" type="number" id="cs-participants" value="45" min="1"></div>
+      <div class="form-group"><label data-i18n="create.confid">Mode de confidentialité du vote *</label>
+        <div class="vote-options">
+          <div class="vote-option selected" id="confid-anonyme" data-confid="anonyme" tabindex="0" role="radio"><div class="vote-option-radio"></div><div><div class="t"><i class="fas fa-user-secret"></i> <span data-i18n="create.anon.t">Anonyme (recommandé)</span></div><div class="d" data-i18n="create.anon.d">Seuls les résultats agrégés sont visibles — aucun lien entre un NUI et son choix.</div></div></div>
+          <div class="vote-option" id="confid-nominatif" data-confid="nominatif" tabindex="0" role="radio"><div class="vote-option-radio"></div><div><div class="t"><i class="fas fa-id-badge"></i> <span data-i18n="create.nom.t">Nominatif</span></div><div class="d" data-i18n="create.nom.d">Chaque vote reste associé au NUI du votant, consultable par la DSI (vote engageant, décision formelle).</div></div></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" data-step="2"><span data-i18n="common.next">Suivant</span> <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <div class="wizard-panel" id="wizard-step-2">
+      <h3 class="card-title" data-i18n="create.mode">Mode de scrutin</h3>
+      <div class="form-group"><label for="cs-type" data-i18n="create.type">Type de scrutin *</label>
+        <select class="form-input" id="cs-type">
+          <option value="yes_no" data-i18n="type.yes_no">✅ Oui / Non</option><option value="qcm" data-i18n="type.qcm">📋 QCM</option><option value="election" data-i18n="type.election">🗳️ Élection</option>
+          <option value="rating" data-i18n="type.rating">⭐ Évaluation</option><option value="decision" data-i18n="type.decision">⚖️ Décision</option><option value="other" data-i18n="type.other">🔧 Autre</option>
+        </select></div>
+      <div class="form-group"><label data-i18n="create.choices">Choix de vote</label><p class="text-small" style="margin-bottom:.6rem" data-i18n="create.choices_hint">Modifiez chaque choix, par exemple pour saisir les noms des candidats.</p><div id="cs-choix"></div>
+        <button class="btn btn-secondary btn-sm" id="addChoice" type="button" style="margin-top:.5rem"><i class="fas fa-plus"></i><span data-i18n="create.add_choice">Ajouter un choix</span></button></div>
+      <div class="wizard-actions"><button class="btn btn-secondary" data-step="1"><i class="fas fa-arrow-left"></i><span data-i18n="common.prev">Précédent</span></button><button class="btn btn-primary" data-step="3"><span data-i18n="common.next">Suivant</span> <i class="fas fa-arrow-right"></i></button></div>
+    </div>
+
+    <div class="wizard-panel" id="wizard-step-3">
+      <h3 class="card-title" data-i18n="create.sim">Simulation des résultats</h3>
+      <p class="text-small" style="margin-bottom:1rem"><i class="fas fa-info-circle"></i> <span data-i18n="create.sim_d">Aperçu de l'interface votant</span></p>
+      <div class="card" style="background:var(--surface-2)"><p class="text-small" id="simQuestion" style="margin-bottom:1rem"></p><div class="vote-options" id="simPreview"></div></div>
+      <div class="wizard-actions"><button class="btn btn-secondary" data-step="2"><i class="fas fa-arrow-left"></i><span data-i18n="common.prev">Précédent</span></button><button class="btn btn-success" id="btnGenerate"><i class="fas fa-check"></i><span data-i18n="create.generate">Générer le QR Code</span></button></div>
+    </div>
+
+    <div class="wizard-panel" id="wizard-step-4"><div class="text-center" style="padding:1.5rem">
+      <h3 class="card-title" data-i18n="create.done">Session créée avec succès ! 🎉</h3>
+      <p class="text-small" data-i18n="create.scan">Scannez ce QR Code ou partagez le lien</p>
+      <div style="margin:.75rem 0"><span class="badge badge-success" id="confidBadgeQr"></span></div>
+      <div class="qr-box"><div id="qrcode"></div></div>
+      <div id="qrSessionName" style="font-size:1.2rem;font-weight:700;margin:1rem 0"></div>
+      <div class="share-link"><code id="shareLink"></code><button class="btn btn-secondary btn-sm" id="copyLink"><i class="fas fa-copy"></i><span data-i18n="common.copy">Copier</span></button><button class="btn btn-secondary btn-sm" id="shareBtn"><i class="fas fa-share-nodes"></i><span data-i18n="common.share">Partager</span></button></div>
+      <div class="wizard-actions" style="justify-content:center"><button class="btn btn-secondary" data-step="3"><i class="fas fa-arrow-left"></i><span data-i18n="common.edit">Modifier</span></button><button class="btn btn-primary" data-nav="live"><i class="fas fa-broadcast-tower"></i><span data-i18n="create.see_live">Voir en direct</span></button></div>
+    </div></div>
+  </div>
+</div></section>
+
+<!-- ================= EN DIRECT ================= -->
+<section class="view" id="view-live"><div class="container">
+  <div class="row" style="margin-bottom:1.5rem">
+    <div><h2><span data-i18n="live.title">Session en cours</span> <span class="live-dot"></span></h2><p class="text-small" id="liveSessionName"></p></div>
+    <div class="row no-print" style="gap:.6rem">
+      <span class="badge badge-success"><i class="fas fa-circle" style="font-size:.5rem"></i> LIVE</span>
+      <span class="badge badge-success" id="confidBadgeLive"></span>
+      <button class="btn btn-secondary btn-sm" id="btnCsv"><i class="fas fa-file-csv"></i><span data-i18n="live.csv">CSV</span></button>
+      <button class="btn btn-secondary btn-sm" id="btnPrint"><i class="fas fa-print"></i><span data-i18n="live.print">Imprimer</span></button>
+      <button class="btn btn-danger btn-sm" id="btnClose"><i class="fas fa-stop"></i><span data-i18n="live.close">Clôturer</span></button>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label"><i class="fas fa-user-check"></i> <span data-i18n="live.voters">Votants connectés</span></div><div class="stat-value" id="liveVoters">0</div></div>
+    <div class="stat-card" style="border-left-color:var(--men-rouge)"><div class="stat-label"><i class="fas fa-vote-yea"></i> <span data-i18n="dash.votes">Votes enregistrés</span></div><div class="stat-value" id="liveVotes">0</div></div>
+    <div class="stat-card" style="border-left-color:var(--men-or)"><div class="stat-label"><i class="fas fa-chart-pie"></i> <span data-i18n="dash.rate">Taux de participation</span></div><div class="stat-value" id="liveParticipation">0%</div></div>
+  </div>
+  <div class="card quorum">
+    <div class="row" style="margin-bottom:.5rem"><h4><i class="fas fa-bullseye"></i> <span data-i18n="live.quorum">Objectif Quorum (50%)</span></h4><b id="quorumTxt"></b></div>
+    <div class="quorum-bar"><div id="quorumBar"></div></div>
+    <p class="text-small" style="margin-top:.5rem" id="quorumNote"></p>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:1rem">
+      <div class="card-title" style="margin:0" data-i18n="live.results">Résultats en temps réel</div>
+      <div class="chart-tabs">
+        <button class="chart-tab active" data-type="bar"><i class="fas fa-chart-bar"></i> <span data-i18n="chart.bar">Barres</span></button>
+        <button class="chart-tab" data-type="pie"><i class="fas fa-chart-pie"></i> <span data-i18n="chart.pie">Camembert</span></button>
+        <button class="chart-tab" data-type="doughnut"><i class="fas fa-circle-notch"></i> <span data-i18n="chart.doughnut">Anneau</span></button>
+        <button class="chart-tab" data-type="radar"><i class="fas fa-drafting-compass"></i> <span data-i18n="chart.radar">Radar</span></button>
+        <button class="chart-tab" data-type="trend"><i class="fas fa-chart-line"></i> <span data-i18n="chart.trend">Tendance</span></button>
+      </div>
+    </div>
+    <div class="style-panel no-print">
+      <div><div class="text-small" style="margin-bottom:.4rem;font-weight:600;color:var(--text)"><i class="fas fa-palette"></i> <span data-i18n="chart.theme">Thème du graphique</span></div>
+        <div class="theme-swatches" id="themeSwatches">
+          <button class="theme-swatch active" data-chart-theme="institutionnel" title="Institutionnel" style="background:linear-gradient(135deg,#1B5E20,#C62828)"></button>
+          <button class="theme-swatch" data-chart-theme="dore" title="Doré" style="background:linear-gradient(135deg,#D4AF37,#8B1A1A)"></button>
+          <button class="theme-swatch" data-chart-theme="contraste" title="Contraste" style="background:linear-gradient(135deg,#1a1a1a,#4CAF50)"></button>
+          <button class="theme-swatch" data-chart-theme="pastel" title="Pastel" style="background:linear-gradient(135deg,#A5D6A7,#EF9A9A)"></button>
+        </div></div>
+      <div class="style-toggles">
+        <label class="toggle-row"><span class="switch"><input type="checkbox" id="toggleLabels" checked><span class="switch-slider"></span></span><span data-i18n="chart.labels">Étiquettes de valeurs</span></label>
+        <label class="toggle-row"><span class="switch"><input type="checkbox" id="togglePercent"><span class="switch-slider"></span></span><span data-i18n="chart.percent">Afficher en %</span></label>
+        <label class="toggle-row"><span class="switch"><input type="checkbox" id="toggleGrid" checked><span class="switch-slider"></span></span><span data-i18n="chart.grid">Quadrillage</span></label>
+      </div>
+    </div>
+    <div class="chart-container" id="chartWrap"><canvas id="liveChart" role="img" aria-label="Results chart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-title" data-i18n="live.advanced">Statistiques avancées</div>
+    <div class="advanced-stats">
+      <div class="gauge-card"><div class="text-small" style="font-weight:600"><i class="fas fa-tachometer-alt"></i> <span data-i18n="live.participation">Participation</span></div>
+        <div class="gauge-wrap"><div class="gauge-ring" id="gaugeRing"></div><div class="gauge-center"><div class="g-value" id="gaugeValue">0%</div><div class="g-label" data-i18n="live.active_voters">votants actifs</div></div></div></div>
+      <div class="leader-card"><div class="text-small" style="font-weight:600"><i class="fas fa-trophy"></i> <span data-i18n="live.leader">Option en tête</span></div><div class="leader-choice" id="leaderChoice">—</div><div class="leader-pct" id="leaderPct">0%</div><div class="text-small" data-i18n="live.of_votes">des votes exprimés</div></div>
+      <div class="sparkline-card"><div class="text-small" style="font-weight:600;margin-bottom:.5rem"><i class="fas fa-signal"></i> <span data-i18n="live.cadence">Cadence des votes</span></div><div class="spark"><canvas id="sparkline"></canvas></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= PARCOURS VOTANT ================= -->
+<section class="view" id="view-voter"><div class="voter-wrap">
+  <div class="voter-head"><img src="assets/img/logo-men.png" alt="Logo MEN"><h2>VoteLibre MEN</h2><p id="voterSessionName"></p></div>
+  <div class="card" id="voter-step-2">
+    <h3 class="card-title" data-i18n="voter.title">Votre vote</h3>
+    <p class="quote" id="voterQuestion"></p>
+    <div class="vote-options" id="voterOptions" role="radiogroup"></div>
+    <button class="btn btn-success btn-block" id="btnSubmitVote"><i class="fas fa-check-circle"></i><span data-i18n="voter.submit">Valider mon vote</span></button>
+  </div>
+  <div class="card text-center hidden" id="voter-step-3">
+    <div class="success-ico"><i class="fas fa-check-circle"></i></div>
+    <h3 class="card-title" data-i18n="voter.done.t">Vote enregistré avec succès !</h3>
+    <p class="text-small" style="margin-bottom:1rem" data-i18n="voter.done.d">Merci pour votre participation. Votre choix a été sécurisé et anonymisé.</p>
+    <div class="receipt"><span data-i18n="voter.receipt">Reçu</span> : <b id="voteReceipt">—</b></div><br>
+    <button class="btn btn-secondary" data-action="logout"><i class="fas fa-home"></i><span data-i18n="voter.home">Retour à l'accueil</span></button>
+  </div>
+</div></section>
+
+<!-- ================= HISTORIQUE ================= -->
+<section class="view" id="view-history"><div class="container">
+  <h2 class="page-title" data-i18n="hist.title">Historique des sessions</h2>
+  <div class="card"><div class="session-list" id="historyList"></div></div>
+</div></section>
+
+</main>
+
+<div class="platform-banner" id="platformBanner">
+  <h2><i class="fas fa-qrcode"></i> <span data-i18n="plat.title">Un QR Code, Tous les Appareils</span></h2>
+  <p data-i18n="plat.sub">Aucune application à installer. Scannez le QR Code et votez instantanément depuis n'importe quel appareil.</p>
+  <div class="os-row">
+    <span><i class="fab fa-android"></i><div>Android</div></span><span><i class="fab fa-apple"></i><div>iOS / Mac</div></span>
+    <span><i class="fab fa-windows"></i><div>Windows</div></span><span><i class="fab fa-linux"></i><div>Linux</div></span>
+  </div>
+</div>
+
+<footer class="footer-pattern site-footer" id="siteFooter">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="footer-brand"><img src="assets/img/logo-men.png" alt="Logo MEN"><strong data-i18n="brand.ministry">Ministère de l'Éducation Nationale — Madagascar</strong></div><p data-i18n="footer.tagline">VoteLibre MEN v2.0 — Plateforme de vote sécurisée et anonyme</p></div>
+      <div><h4 data-i18n="footer.platform">Plateforme</h4><ul><li><a href="#features" data-scroll="features" data-i18n="nav.features">Fonctionnalités</a></li><li><a href="#how" data-scroll="how" data-i18n="nav.how">Comment ça marche</a></li><li><a href="#faq" data-scroll="faq" data-i18n="nav.faq">FAQ</a></li></ul></div>
+      <div><h4 data-i18n="footer.access">Accès</h4><ul><li><a href="#" data-nav="admin-login" data-i18n="cta.admin">Espace Administrateur</a></li><li><a href="#" data-nav="voter-login" data-i18n="cta.voter">Espace Votant</a></li></ul></div>
+      <div><h4 data-i18n="footer.contact">Contact</h4><ul><li><a href="mailto:contact@men.gov.mg"><i class="fas fa-envelope"></i> contact@men.gov.mg</a></li><li><p><i class="fas fa-location-dot"></i> Antananarivo, Madagascar</p></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 — <span data-i18n="footer.rights">Tous droits réservés | République de Madagascar</span></span>
+      <div class="footer-lang" role="group" aria-label="Langue"><button data-lang-choice="fr">FR</button><button data-lang-choice="mg">MG</button><button data-lang-choice="en">EN</button></div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Bibliothèques externes -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+<!-- Application (ordre important) -->
+<script src="js/config.js"></script>
+<script src="js/locales/fr.js"></script>
+<script src="js/locales/en.js"></script>
+<script src="js/locales/mg.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
+

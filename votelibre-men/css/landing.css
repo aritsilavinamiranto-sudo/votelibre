@@ -1,0 +1,88 @@
+/* ==========================================================================
+   landing.css — page d'accueil et pages d'accès
+   ========================================================================== */
+.hero { text-align: center; padding: 3.5rem 0 3rem; }
+.hero-logo { width: 150px; height: 150px; margin: 0 auto 1.6rem; border-radius: 50%; border: 4px solid #fff; background: #fff; box-shadow: 0 25px 50px rgba(0, 0, 0, .35); animation: logoFloat 3s ease-in-out infinite; }
+.pill { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.3rem; border-radius: 999px; font-size: .88rem; font-weight: 600; background: rgba(255, 255, 255, .92); color: #166534; border: 1px solid #bbf7d0; box-shadow: var(--shadow); backdrop-filter: blur(8px); }
+:root[data-theme="dark"] .pill { background: rgba(24, 31, 27, .9); color: #86efac; border-color: #14532d; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4.1rem); color: #fff; margin: 1.5rem 0 1rem; text-shadow: 0 4px 18px rgba(0, 0, 0, .4); letter-spacing: -.5px; }
+.hero h1 span { color: #fde047; }
+.hero p.lead { max-width: 760px; margin: 0 auto 2.2rem; color: #ecfdf5; font-size: clamp(1rem, 2.2vw, 1.3rem); text-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-lg { padding: 1rem 2.1rem; font-size: 1.05rem; border-radius: 16px; }
+
+/* Bandeau de chiffres */
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 3rem auto 0; max-width: 940px; }
+.metric { padding: 1.2rem 1rem; border-radius: 16px; background: rgba(255, 255, 255, .14); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .25); color: #fff; }
+.metric b { display: block; font-family: var(--font-title); font-size: 2rem; }
+.metric span { font-size: .82rem; opacity: .92; }
+
+/* Sections */
+.section { margin: 4.5rem 0; }
+.section-head { text-align: center; max-width: 720px; margin: 0 auto 2.2rem; }
+.section-head h3 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.section-head p { color: var(--text-light); margin-top: .6rem; }
+.on-dark .section-head h3, .section-head.light h3 { color: #fff; }
+.section-head.light p { color: #d1fae5; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.glass-card { background: var(--card); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, .6); box-shadow: var(--shadow-card); border-radius: 24px; transition: transform .4s cubic-bezier(.4, 0, .2, 1), box-shadow .4s; }
+:root[data-theme="dark"] .glass-card { border-color: var(--border); }
+.glass-card:hover { transform: translateY(-6px); box-shadow: 0 30px 70px rgba(13, 92, 47, .22); }
+.feature { padding: 2rem 1.5rem; text-align: center; }
+.feature .ico { width: 68px; height: 68px; margin: 0 auto 1.1rem; border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; color: #fff; box-shadow: 0 12px 24px rgba(0, 0, 0, .18); }
+.ico.g { background: linear-gradient(135deg, #22c55e, #15803d); } .ico.b { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.ico.r { background: linear-gradient(135deg, #ef4444, #b91c1c); } .ico.y { background: linear-gradient(135deg, #f5c542, #b8860b); }
+.ico.p { background: linear-gradient(135deg, #a855f7, #6d28d9); } .ico.t { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+.feature h4 { font-size: 1.2rem; margin-bottom: .45rem; }
+.feature p { color: var(--text-light); font-size: .93rem; }
+
+/* Comment ça marche */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; counter-reset: s; position: relative; }
+.step { padding: 1.6rem 1.2rem; text-align: center; }
+.step-indicator { display: inline-grid; place-items: center; width: 50px; height: 50px; margin-bottom: .9rem; border-radius: 50%; color: #fff; font-weight: 700; font-size: 1.15rem; background: linear-gradient(135deg, var(--men-vert), var(--men-vert-clair)); box-shadow: 0 8px 18px rgba(13, 92, 47, .35); }
+.step h4 { margin-bottom: .35rem; } .step p { color: var(--text-light); font-size: .9rem; }
+
+/* Démos */
+.demo-section { padding: 2.5rem; border-radius: 24px; background: var(--card); box-shadow: var(--shadow-card); backdrop-filter: blur(10px); margin: 2.5rem 0; }
+.demo-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
+.demo-head h3 { font-size: 1.7rem; } .demo-head p { color: var(--text-light); }
+.demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.qr-demo { padding: 2rem; border-radius: 20px; display: flex; flex-direction: column; align-items: center; background: linear-gradient(135deg, var(--bg), var(--bg-2)); border: 3px dashed var(--men-vert-clair); }
+.qr-white { background: #fff; padding: 1.2rem; border-radius: 16px; box-shadow: var(--shadow-lg); margin-bottom: 1rem; }
+.check-list { display: grid; gap: 1rem; }
+.check-item { display: flex; gap: .8rem; align-items: flex-start; }
+.check-item .tick { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: var(--accent-soft-2); color: var(--men-vert-clair); font-size: .8rem; }
+.check-item h4 { font-size: 1rem; } .check-item p { font-size: .88rem; color: var(--text-light); }
+.chart-toggle { display: flex; gap: .6rem; margin-bottom: 1rem; }
+.info-box { padding: 1.1rem 1.3rem; border-radius: 14px; border: 2px solid; margin-bottom: 1rem; }
+.info-box h4 { margin-bottom: .3rem; font-size: 1rem; } .info-box p { font-size: .88rem; }
+.info-box.green { background: var(--accent-soft); border-color: var(--accent-soft-2); } .info-box.blue { background: rgba(59, 130, 246, .1); border-color: rgba(59, 130, 246, .35); }
+
+/* FAQ */
+.faq { max-width: 820px; margin: 0 auto; display: grid; gap: .8rem; }
+.faq-item { border-radius: 16px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); border: 1px solid var(--border); }
+.faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; text-align: left; font-weight: 600; font-family: var(--font-title); }
+.faq-q i { transition: transform .25s; color: var(--men-vert-clair); }
+.faq-item.open .faq-q i { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+.faq-a p { padding: 0 1.3rem 1.2rem; color: var(--text-light); font-size: .93rem; }
+
+.final-cta { max-width: 880px; margin: 0 auto; padding: 3rem 2rem; text-align: center; }
+.final-cta h3 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: .6rem; }
+.final-cta p { color: var(--text-light); margin-bottom: 1.8rem; font-size: 1.1rem; }
+
+/* Pages d'accès */
+.auth-wrap { max-width: 460px; margin: 3rem auto; }
+.auth-card { padding: 2.5rem 2.2rem; }
+.auth-card .logo-big { width: 104px; height: 104px; margin: 0 auto 1.2rem; border-radius: 50%; border: 4px solid var(--accent-soft-2); background: #fff; animation: logoFloat 3s ease-in-out infinite; box-shadow: var(--shadow-lg); }
+.auth-card h2 { font-size: 1.7rem; margin-bottom: .4rem; } .auth-card .sub { color: var(--text-light); margin-bottom: 1.6rem; }
+.input-pw { position: relative; } .input-pw button { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); color: var(--text-light); padding: .3rem; }
+.demo-hint { margin: 1rem 0; padding: .9rem 1rem; border-radius: 14px; background: var(--accent-soft); border: 2px solid var(--accent-soft-2); font-size: .85rem; }
+.demo-hint code { background: var(--card-solid); border: 1px solid var(--accent-soft-2); padding: .1rem .5rem; border-radius: 8px; font-size: .78rem; }
+.link-back { display: block; width: 100%; margin-top: 1.2rem; text-align: center; color: var(--text-light); font-size: .88rem; font-weight: 500; }
+.link-back:hover { color: var(--text); }
+.code-input { text-align: center; font-size: 1.6rem; letter-spacing: .25em; text-transform: uppercase; font-family: ui-monospace, Menlo, monospace; }
+.platform-banner { position: relative; z-index: 1; margin-top: 3rem; padding: 3rem 1.5rem; text-align: center; background: linear-gradient(135deg, var(--surface-2), var(--accent-soft)); border-top: 4px solid var(--men-vert); border-bottom: 4px solid var(--men-rouge); }
+.platform-banner h2 { font-size: 1.8rem; margin-bottom: .8rem; } .platform-banner p { max-width: 700px; margin: 0 auto 1.8rem; color: var(--text-light); }
+.os-row { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; font-size: 2.5rem; color: var(--men-vert-clair); } .os-row div { font-size: .9rem; color: var(--text-light); margin-top: .4rem; }

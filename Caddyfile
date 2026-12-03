@@ -1,0 +1,14 @@
+# SITE_ADDRESS=:80 (test local, HTTP)  ou  vote.men.gov.mg (HTTPS automatique)
+{$SITE_ADDRESS::80} {
+	encode gzip
+	handle /api/* {
+		# flush_interval -1 : indispensable pour le flux temps réel (SSE)
+		reverse_proxy api:3000 {
+			flush_interval -1
+		}
+	}
+	handle {
+		root * /srv
+		file_server
+	}
+}

@@ -1,0 +1,31 @@
+﻿# Secrets et fichiers d'environnement
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Dépendances Node.js
+node_modules/
+**/node_modules/
+
+# Fichiers générés
+dist/
+**/dist/
+coverage/
+**/coverage/
+
+# Journaux
+*.log
+npm-debug.log*
+
+# Fichiers Windows et macOS
+Thumbs.db
+.DS_Store
+
+# Editeurs
+.vscode/
+.idea/
+# Sauvegardes locales
+*.bak
+*.backup*
+*~

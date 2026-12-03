@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: votelibre
+      POSTGRES_USER: votelibre
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U votelibre -d votelibre"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./votelibre-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: "postgres://votelibre:${POSTGRES_PASSWORD}@db:5432/votelibre"
+      NUI_PEPPER: ${NUI_PEPPER:?définir NUI_PEPPER dans .env}
+      JWT_SECRET: ${JWT_SECRET:?définir JWT_SECRET dans .env}
+      SUPER_ADMIN_USER: ${SUPER_ADMIN_USER:?définir SUPER_ADMIN_USER dans .env}
+      SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD:?définir SUPER_ADMIN_PASSWORD dans .env}
+      SUPER_ADMIN_NUI: ${SUPER_ADMIN_NUI:?définir SUPER_ADMIN_NUI dans .env}
+      SUPER_ADMIN_NAME: ${SUPER_ADMIN_NAME:?définir SUPER_ADMIN_NAME dans .env}
+      ELIGIBILITY_MODE: ${ELIGIBILITY_MODE:-open}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: "${SITE_ADDRESS:-:80}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./votelibre-men:/srv:ro
+      - caddy_data:/data
+
+volumes:
+  pgdata: {}
+  caddy_data: {}
